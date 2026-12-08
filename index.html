@@ -792,12 +792,7 @@ legend{padding:0;margin-bottom:9px;font-weight:700;font-size:.9rem;letter-spacin
     <form class="cform" id="cform" novalidate>
       <h2>Décrivez votre <em>besoin.</em></h2>
       <p class="intro">Réponse sous 48 h ouvrées. Seuls le nom et l'e-mail sont obligatoires.</p>
-      <input type="hidden" name="xnQsjsdp" value="9e656ae0daea6ce4c6c1ae96d6294802d3cf19c72dc508942a13c22798abe713">
-      <input type="hidden" name="xmIwtLD" value="2d0d7e404fb0065c368ecc3934be57898b483e0a4794f7cf0c28af63a1df409a59009b116bcbfffa5011d86a5ec5fa05">
-      <input type="hidden" name="actionType" value="TGVhZHM=">
-      <input type="hidden" name="returnURL" value="null">
-      <input type="hidden" name="Lead Source" value="Site Web">
-      <div class="hp" aria-hidden="true"><input type="text" name="aG9uZXlwb3Q" value="" tabindex="-1" autocomplete="off"></div>
+      <div class="hp" aria-hidden="true"><input type="text" name="hp" value="" tabindex="-1" autocomplete="off"></div>
       <div class="fgrid">
         <div class="fduo">
           <label class="fl">Prénom<input name="First Name" maxlength="40" autocomplete="given-name"></label>
@@ -821,6 +816,7 @@ legend{padding:0;margin-bottom:9px;font-weight:700;font-size:.9rem;letter-spacin
         </div>
         <p class="fnote">Les informations saisies sont enregistrées dans l'outil de gestion de la relation client de Julie Meri (Zoho CRM, Union européenne) pour répondre à votre demande. <a href="#mentions-legales">En savoir plus</a>.</p>
         <div class="fsend"><button class="btn dark" type="submit" id="f-ok">Envoyer ma demande</button><span id="f-etat" role="status" aria-live="polite"></span></div>
+        <div id="f-ts"></div>
       </div>
     </form>
     <div class="cside">
@@ -866,11 +862,11 @@ legend{padding:0;margin-bottom:9px;font-weight:700;font-size:.9rem;letter-spacin
       <p>Le contenu de ce site (textes, identité visuelle, logo, illustrations, code) appartient à Julie Meri, sauf mention contraire. Toute reproduction ou réutilisation, même partielle, nécessite son accord écrit préalable.</p>
       <p>Les marques et logiciels cités (Zoho, Microsoft, Power Automate, Power BI, WordPress, Wix) appartiennent à leurs propriétaires respectifs.</p></section>
     <section><h2>Données personnelles</h2>
-      <p>Ce site ne comporte ni compte utilisateur, ni lettre d'information. Les seules données traitées sont celles que vous transmettez volontairement, par le formulaire de contact ou en écrivant à julie@ekko-bordeaux.fr : votre nom, votre adresse e-mail, et selon ce que vous renseignez, votre société, votre téléphone et le contenu de votre message.</p><p>Les données du formulaire sont enregistrées dans Zoho CRM, l'outil de gestion de la relation client utilisé par l'éditeur (Zoho Corporation B.V., Union européenne, hébergement en Europe). Les e-mails sont gérés avec Microsoft 365. La réservation d'un créneau en visio passe aussi par Zoho (hébergement UE) et enregistre votre nom, votre e-mail et le créneau choisi.</p>
+      <p>Ce site ne comporte ni compte utilisateur, ni lettre d'information. Les seules données traitées sont celles que vous transmettez volontairement, par le formulaire de contact ou en écrivant à julie@ekko-bordeaux.fr : votre nom, votre adresse e-mail, et selon ce que vous renseignez, votre société, votre téléphone et le contenu de votre message.</p><p>Les données du formulaire sont enregistrées dans Zoho CRM, l'outil de gestion de la relation client utilisé par l'éditeur (Zoho Corporation B.V., Union européenne, hébergement en Europe). L'envoi du formulaire passe par Cloudflare (Cloudflare, Inc.), qui le protège contre les robots et le transmet au CRM ; ces données peuvent être traitées aux États-Unis. Les e-mails sont gérés avec Microsoft 365. La réservation d'un créneau en visio passe aussi par Zoho (hébergement UE) et enregistre votre nom, votre e-mail et le créneau choisi.</p>
       <p>Elles servent uniquement à répondre à votre demande et à suivre la relation commerciale qui peut en découler. La responsable du traitement est Julie Meri. Ces données ne sont ni vendues ni cédées, et sont conservées au maximum trois ans après le dernier échange.</p>
       <p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition. Pour l'exercer, écrivez à julie@ekko-bordeaux.fr. Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (cnil.fr).</p>
       <p>L'hébergeur enregistre des données techniques de connexion, dont l'adresse IP, pour assurer la sécurité du service. Ces données peuvent être traitées aux États-Unis.</p></section>
-    <section><h2>Cookies</h2><p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni de publicité. L'envoi du formulaire ne dépose pas non plus de cookie sur votre appareil.</p></section>
+    <section><h2>Cookies</h2><p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni de publicité. L'envoi du formulaire ne dépose pas non plus de cookie sur votre appareil. Pour bloquer les robots, le formulaire utilise Cloudflare Turnstile, qui analyse des informations techniques de votre navigateur et votre adresse IP.</p></section>
     <section><h2>Responsabilité</h2><p>Les informations de ce site sont fournies à titre indicatif et peuvent évoluer. Les réalisations présentées sont décrites sans nommer les clients, et leurs illustrations sont des représentations simplifiées. Les sites tiers accessibles par des liens ne relèvent pas de la responsabilité de l'éditeur.</p></section>
     <section><h2>Droit applicable</h2><p>Le présent site est soumis au droit français.</p></section>
   </div></div>
@@ -1180,6 +1176,11 @@ legend{padding:0;margin-bottom:9px;font-weight:700;font-size:.9rem;letter-spacin
   document.getElementById("pk-fin").addEventListener("click",fermer);
   md.addEventListener("click",function(e){if(e.target===md)fermer()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!md.hidden)fermer()});
+  var CONTACT_API="https://ekko-contact.merijulie.workers.dev",jeton="",ts=null;
+  window.ekkoTurnstile=function(){
+    ts=window.turnstile.render("#f-ts",{sitekey:"0x4AAAAAAGmAL1BDrGKtfoEB",appearance:"interaction-only",language:"fr",
+      callback:function(t){jeton=t},"expired-callback":function(){jeton=""},"error-callback":function(){jeton=""}});
+  };
   function marque(el,bad){el.setAttribute("aria-invalid",bad?"true":"false")}
   form.addEventListener("submit",function(e){
     e.preventDefault();
@@ -1189,21 +1190,27 @@ legend{padding:0;margin-bottom:9px;font-weight:700;font-size:.9rem;letter-spacin
     if(!okN||!okM){fe.className="err";fe.textContent="Merci de renseigner votre nom et une adresse e-mail valide.";(okN?mail:nom).focus();return}
     var fd=new FormData(form),b=fd.get("besoin"),dl=fd.get("delai"),extra=[];
     if(b)extra.push("Besoin : "+b);if(dl)extra.push("Délai : "+dl);
-    fd.delete("besoin");fd.delete("delai");
-    if(!fd.get("Company"))fd.set("Company","Particulier");
-    fd.set("Description",(extra.length?extra.join("\n")+"\n\n":"")+(fd.get("Description")||""));
+    if(!jeton){fe.className="err";fe.textContent="Vérification anti-robot en cours, réessayez dans un instant.";return}
+    var o={hp:fd.get("hp"),token:jeton,nom:fd.get("Last Name"),prenom:fd.get("First Name"),email:fd.get("Email"),societe:fd.get("Company"),tel:fd.get("Phone"),
+      message:(extra.length?extra.join("\n")+"\n\n":"")+(fd.get("Description")||"")};
     fb.disabled=true;fe.textContent="Envoi en cours…";
-    fetch("https://crm.zoho.eu/crm/WebToLeadForm",{method:"POST",body:fd,cache:"no-cache"}).then(function(r){
+    fetch(CONTACT_API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(o)}).then(function(r){
+      if(r.status===422){echec("Merci de retirer les liens de votre message.");return}
       if(!r.ok)throw 0;
+      if(ts!==null)window.turnstile.remove(ts);
       form.innerHTML='<div class="merci"><h3>Merci, c\'est <em>bien reçu.</em></h3><p>Je reviens vers vous sous 48 h ouvrées. Vous pouvez aussi me joindre à julie@ekko-bordeaux.fr.</p></div>';
     }).catch(function(){
-      fb.disabled=false;fe.className="err";
-      fe.innerHTML='L\'envoi a échoué. Écrivez-moi à <a href="mailto:julie@ekko-bordeaux.fr">julie@ekko-bordeaux.fr</a>.';
+      echec('L\'envoi a échoué. Écrivez-moi à <a href="mailto:julie@ekko-bordeaux.fr">julie@ekko-bordeaux.fr</a>.');
     });
   });
+  function echec(msg){
+    fb.disabled=false;fe.className="err";fe.innerHTML=msg;
+    jeton="";if(ts!==null)window.turnstile.reset(ts);
+  }
 
   montrer();
 })();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ekkoTurnstile" async defer></script>
 </body>
 </html>
